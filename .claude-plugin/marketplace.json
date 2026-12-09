@@ -1,6 +1,6 @@
 {
   "name": "allan-skills",
-  "description": "Agent Skills for design systems, software planning, engineering rigor, product analytics, and the path from plan to pull request.",
+  "description": "Agent Skills for design systems, software planning, engineering rigor, product analytics, the path from plan to pull request, and AI engineering.",
   "owner": { "name": "Allan", "url": "https://github.com/allandng" },
   "metadata": { "pluginRoot": "./plugins" },
   "plugins": [
@@ -58,6 +58,17 @@
       "license": "MIT",
       "category": "development",
       "keywords": ["workflow", "planning", "subagents", "qa", "mutation-testing", "pull-requests", "design-system", "personas"]
+    },
+    {
+      "name": "ai-eng",
+      "displayName": "AI Eng",
+      "source": "./plugins/ai-eng",
+      "description": "AI-engineering rigor for work with models: a golden-dataset eval suite with graders proven able to fail, LoRA fine-tuning that has to beat a tuned baseline on held-out cases, and MCP servers designed for the model that reads them and verified through the protocol. Task-agnostic, with standard-library scripts.",
+      "author": { "name": "Allan", "url": "https://github.com/allandng" },
+      "repository": "https://github.com/allandng/askillissue",
+      "license": "MIT",
+      "category": "development",
+      "keywords": ["evals", "golden-dataset", "fine-tuning", "lora", "mcp", "llm", "tool-calling", "verification"]
     }
   ]
 }

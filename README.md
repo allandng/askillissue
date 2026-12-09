@@ -1,6 +1,6 @@
 # askillissue
 
-73 [Claude Agent Skills](https://docs.claude.com/en/docs/claude-code/skills) in five plugins, for planning software, designing interfaces, writing code with rigor, proving that what shipped worked, and running the whole path from plan to pull request.
+76 [Claude Agent Skills](https://docs.claude.com/en/docs/claude-code/skills) in six plugins, for planning software, designing interfaces, writing code with rigor, proving that what shipped worked, running the whole path from plan to pull request, and doing AI engineering with evidence.
 
 ## Install
 
@@ -18,6 +18,7 @@
    /plugin install askillissue@allan-skills
    /plugin install think-like-a-prod-engineer@allan-skills
    /plugin install plan-to-pr@allan-skills
+   /plugin install ai-eng@allan-skills
    ```
 
 3. Try one. In a project with a frontend, type `audit this UI`. In any repo, type `/askillissue:allan-mode` and a bug to fix.
@@ -33,11 +34,12 @@ Installs end in `@allan-skills`. That is the marketplace's name, and it differs 
 | Ship a feature users adopt, or find out if it worked | "frame this feature", "did the launch work" |
 | Do a coding task properly | `/askillissue:allan-mode` and the task |
 | Build a feature end to end, with a lead model and cheaper workers | "run the pipeline", "plan this", "is this ready for main", "write the PR" |
+| Evaluate a model, fine-tune one, or build an MCP server | "build an eval suite", "should I fine-tune", "expose this app as tools" |
 | Find the right skill for anything else | `/askillissue:askillissue-help` |
 
 Two rules cover how they start:
 
-- `swe-plan`, `design-suite`, `think-like-a-prod-engineer` and `plan-to-pr` load on their own when your request matches. Describe the work.
+- `swe-plan`, `design-suite`, `think-like-a-prod-engineer`, `plan-to-pr` and `ai-eng` load on their own when your request matches. Describe the work.
 - `askillissue` skills run only when you type them, or when `allan-mode` calls them. That keeps 58 skills from competing for every message.
 
 ---
@@ -229,6 +231,27 @@ One more, used before any number leaves your hands: `metric-check`.
 
 ---
 
+## ai-eng
+
+3 skills for work with models: an eval suite that can tell better from worse, a fine-tune that has to beat a tuned baseline, and an MCP server verified through the protocol. Task-agnostic. [Plugin README](plugins/ai-eng)
+
+| Skill | What it does |
+|---|---|
+| `golden-evals` | A golden dataset in four buckets (happy paths, edge cases, adversarial prompts, production failures), graders proven able to fail, and a paired comparison of two runs with intervals |
+| `lora-finetune` | Decides whether to fine-tune at all, checks the data and tests it for leaks into the eval, runs one change at a time, and ends in base versus tuned on held-out cases |
+| `mcp-server` | Designs tools from user jobs, then proves the server with a conformance check over stdio, a tool lint, a per-tool test matrix and a tool-selection eval |
+
+### Scripts
+
+| Script | What you get |
+|---|---|
+| `goldset.py` | Lint, grader self-test, a model-agnostic runner, per-bucket report, paired compare, and production-failure intake |
+| `dataset.py` | Training-file checks, a deterministic split, and a leak test against held-out files |
+| `mcp_probe.py` | Discover, list, call and check an MCP server over stdio, on either side of the 2026 protocol change |
+| `tool_lint.py` | Spec rules and design problems in a tool list |
+
+---
+
 ## askillissue (the plugin)
 
 58 skills for doing engineering work with an agent without shipping slop. [Plugin README](plugins/askillissue)
@@ -379,7 +402,7 @@ One rule each. `allan-mode` reads the ones a task needs. Each skill name starts 
 
 ## Requirements
 
-- **`design-suite`, `swe-plan`, `think-like-a-prod-engineer` and `plan-to-pr` scripts**: Python 3.11 or newer, standard library only. Nothing to install.
+- **`design-suite`, `swe-plan`, `think-like-a-prod-engineer`, `plan-to-pr` and `ai-eng` scripts**: Python 3.11 or newer, standard library only. Nothing to install.
 - **`plan-to-pr` agents**: Claude Code with access to Sonnet, Opus and Haiku. The persona run, the edge testers and the feature video need a way to drive your app, such as Playwright or Claude in Chrome.
 - **`askillissue` tools** (`statechart`, `watch-pr`): TypeScript and shell, unchanged from upstream. They need a TypeScript runtime such as Bun.
 - **Optional**: `ui-ux-studio/scripts/favicon.py` rasterizes PNGs if `cairosvg` or `rsvg-convert` is installed. Without them it still writes the SVG files and prints the fallback command.
@@ -392,6 +415,7 @@ One rule each. `allan-mode` reads the ones a task needs. Each skill name starts 
 /plugin update askillissue@allan-skills
 /plugin update think-like-a-prod-engineer@allan-skills
 /plugin update plan-to-pr@allan-skills
+/plugin update ai-eng@allan-skills
 ```
 
 No version numbers to bump. Every commit to `main` counts as a new version.

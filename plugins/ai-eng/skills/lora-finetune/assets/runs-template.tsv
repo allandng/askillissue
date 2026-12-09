@@ -1,0 +1,2 @@
+run	date	hypothesis	change	config	data_hash	seed	train_loss	valid_loss	dev_pass	dev_n	verdict	note
+000		baseline: base model, best prompt, no adapter	none								baseline	
