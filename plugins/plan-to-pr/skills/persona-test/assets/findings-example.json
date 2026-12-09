@@ -1,0 +1,42 @@
+{
+  "persona": "weekly-buyer-on-phone",
+  "device": "phone, 390 wide, touch",
+  "build": "branch feat/saved-searches at 4f2a91c, http://localhost:3000",
+  "tasks": [
+    {
+      "task": "T1",
+      "goal": "Save this search so you can find it next week",
+      "outcome": "completed",
+      "steps_taken": 7,
+      "patience": "2 of 6 wrong turns"
+    },
+    {
+      "task": "T2",
+      "goal": "Find the search you saved and run it",
+      "outcome": "gave_up",
+      "at_step": 5,
+      "patience": "6 of 6 wrong turns"
+    }
+  ],
+  "findings": [
+    {
+      "task": "T2",
+      "step": 3,
+      "where": "/search - header",
+      "what": "Looked for saved searches on the search screen. Nothing on the screen mentions them.",
+      "expected": "A list or a link to saved searches near the search box",
+      "severity": "blocks",
+      "evidence": "shots/weekly-buyer-on-phone-T2-03.png"
+    },
+    {
+      "task": "T1",
+      "step": 4,
+      "where": "/search - Save button",
+      "what": "Tapped Save. Nothing visible changed for about 3 seconds, so tapped it again.",
+      "expected": "The button shows it is working, or a message confirms the save",
+      "severity": "slows",
+      "evidence": "shots/weekly-buyer-on-phone-T1-04.png"
+    }
+  ],
+  "notes": "outcome is one of: completed, gave_up, blocked. severity is one of: blocks, slows, confuses, cosmetic. Every finding needs task, step, where, what and evidence."
+}

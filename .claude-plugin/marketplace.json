@@ -1,6 +1,6 @@
 {
   "name": "allan-skills",
-  "description": "Agent Skills for design systems, software planning, engineering rigor, and product analytics.",
+  "description": "Agent Skills for design systems, software planning, engineering rigor, product analytics, and the path from plan to pull request.",
   "owner": { "name": "Allan", "url": "https://github.com/allandng" },
   "metadata": { "pluginRoot": "./plugins" },
   "plugins": [
@@ -47,6 +47,17 @@
       "license": "MIT",
       "category": "analytics",
       "keywords": ["product-analytics", "onboarding", "activation", "retention", "funnels", "experimentation", "posthog", "growth"]
+    },
+    {
+      "name": "plan-to-pr",
+      "displayName": "Plan to PR",
+      "source": "./plugins/plan-to-pr",
+      "description": "One pipeline from plan to pull request: a two-half plan page, Sonnet implementers under an Opus or Fable lead, a design record that stops drift, synthetic persona runs, a readiness gate with video and mutation testing, and a Haiku PR writer checked against the diff.",
+      "author": { "name": "Allan", "url": "https://github.com/allandng" },
+      "repository": "https://github.com/allandng/askillissue",
+      "license": "MIT",
+      "category": "development",
+      "keywords": ["workflow", "planning", "subagents", "qa", "mutation-testing", "pull-requests", "design-system", "personas"]
     }
   ]
 }

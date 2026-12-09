@@ -1,6 +1,6 @@
 # askillissue
 
-67 [Claude Agent Skills](https://docs.claude.com/en/docs/claude-code/skills) in four plugins, for planning software, designing interfaces, writing code with rigor, and proving that what shipped worked.
+73 [Claude Agent Skills](https://docs.claude.com/en/docs/claude-code/skills) in five plugins, for planning software, designing interfaces, writing code with rigor, proving that what shipped worked, and running the whole path from plan to pull request.
 
 ## Install
 
@@ -17,6 +17,7 @@
    /plugin install design-suite@allan-skills
    /plugin install askillissue@allan-skills
    /plugin install think-like-a-prod-engineer@allan-skills
+   /plugin install plan-to-pr@allan-skills
    ```
 
 3. Try one. In a project with a frontend, type `audit this UI`. In any repo, type `/askillissue:allan-mode` and a bug to fix.
@@ -31,11 +32,12 @@ Installs end in `@allan-skills`. That is the marketplace's name, and it differs 
 | Design, restyle, audit, or study an interface | "build a settings screen", "how is this site designed" |
 | Ship a feature users adopt, or find out if it worked | "frame this feature", "did the launch work" |
 | Do a coding task properly | `/askillissue:allan-mode` and the task |
+| Build a feature end to end, with a lead model and cheaper workers | "run the pipeline", "plan this", "is this ready for main", "write the PR" |
 | Find the right skill for anything else | `/askillissue:askillissue-help` |
 
 Two rules cover how they start:
 
-- `swe-plan`, `design-suite` and `think-like-a-prod-engineer` load on their own when your request matches. Describe the work.
+- `swe-plan`, `design-suite`, `think-like-a-prod-engineer` and `plan-to-pr` load on their own when your request matches. Describe the work.
 - `askillissue` skills run only when you type them, or when `allan-mode` calls them. That keeps 58 skills from competing for every message.
 
 ---
@@ -190,6 +192,43 @@ One more, used before any number leaves your hands: `metric-check`.
 
 ---
 
+## plan-to-pr
+
+6 skills and 6 agents for one pipeline from plan to pull request. A strong model plans, briefs, reviews and decides. Sonnet subagents research and build. A Haiku subagent drafts the PR. [Plugin README](plugins/plan-to-pr)
+
+| Skill | What it does |
+|---|---|
+| `plan-to-pr` | The entry point. Runs the pipeline, writes briefs, sends work to an independent reviewer, sets which model does which job, and asks where to push every time |
+| `plan-page` | One plan page in two halves: what is being built in plain language, then how, with contracts, a time and space budget, system design and integration tests |
+| `design-record` | A committed record of the theme, buttons and widgets, with a scanner that flags drift and names the token to use |
+| `persona-test` | Simulated users who drive the real app on a task script and report only what they observed |
+| `ready-check` | The gate before main: integration tests, mutation testing, edge-case agents, a video for frontend changes, one verdict |
+| `pr-writer` | A PR body in two sections, "What this does" and "What is here", with every name checked against the diff |
+
+### plan-to-pr playbooks
+
+| Playbook | What you get |
+|---|---|
+| `pipeline` | A feature from plan to PR, with a model per stage |
+| `brief` | One task handed to an implementer, with its contracts, its tests and when to stop |
+| `review` | The diff read against the plan by something that did not watch it being made |
+| `land` | The branches listed, the special ones flagged, and the question of where this goes |
+| `setup-models` | Code roles on Sonnet, review on Opus, the PR on Haiku, and proof each ran where it should |
+| `upkeep` | Scenarios for a skill written before it is edited, with some held out |
+
+### Agents
+
+| Agent | Model | Job |
+|---|---|---|
+| `implementer` | Sonnet | Builds one task from a brief |
+| `researcher` | Sonnet | Answers one question, read-only |
+| `reviewer` | Opus | Compares the diff with the plan, read-only |
+| `edge-tester` | Sonnet | Tries to break one slice by running it |
+| `persona` | Sonnet | Plays one simulated user |
+| `pr-writer` | Haiku | Drafts the PR body, read-only |
+
+---
+
 ## askillissue (the plugin)
 
 58 skills for doing engineering work with an agent without shipping slop. [Plugin README](plugins/askillissue)
@@ -340,7 +379,8 @@ One rule each. `allan-mode` reads the ones a task needs. Each skill name starts 
 
 ## Requirements
 
-- **`design-suite`, `swe-plan` and `think-like-a-prod-engineer` scripts**: Python 3.11 or newer, standard library only. Nothing to install.
+- **`design-suite`, `swe-plan`, `think-like-a-prod-engineer` and `plan-to-pr` scripts**: Python 3.11 or newer, standard library only. Nothing to install.
+- **`plan-to-pr` agents**: Claude Code with access to Sonnet, Opus and Haiku. The persona run, the edge testers and the feature video need a way to drive your app, such as Playwright or Claude in Chrome.
 - **`askillissue` tools** (`statechart`, `watch-pr`): TypeScript and shell, unchanged from upstream. They need a TypeScript runtime such as Bun.
 - **Optional**: `ui-ux-studio/scripts/favicon.py` rasterizes PNGs if `cairosvg` or `rsvg-convert` is installed. Without them it still writes the SVG files and prints the fallback command.
 
@@ -351,6 +391,7 @@ One rule each. `allan-mode` reads the ones a task needs. Each skill name starts 
 /plugin update swe-plan@allan-skills
 /plugin update askillissue@allan-skills
 /plugin update think-like-a-prod-engineer@allan-skills
+/plugin update plan-to-pr@allan-skills
 ```
 
 No version numbers to bump. Every commit to `main` counts as a new version.

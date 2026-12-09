@@ -1,0 +1,10 @@
+{
+  "name": "plan-to-pr",
+  "displayName": "Plan to PR",
+  "description": "One pipeline from plan to pull request: a two-half plan page, Sonnet implementers under an Opus or Fable lead, a design record that stops drift, synthetic persona runs, a readiness gate with video and mutation testing, and a Haiku PR writer checked against the diff.",
+  "author": { "name": "Allan", "url": "https://github.com/allandng" },
+  "repository": "https://github.com/allandng/askillissue",
+  "homepage": "https://github.com/allandng/askillissue/tree/main/plugins/plan-to-pr",
+  "license": "MIT",
+  "keywords": ["workflow", "planning", "subagents", "qa", "mutation-testing", "pull-requests", "design-system", "personas"]
+}
